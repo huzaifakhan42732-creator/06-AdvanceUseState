@@ -1,17 +1,30 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState } from "react";
 
-function App() {
-  const [count, setCount] = useState(0)
+function TodoList() {
+  const [todos, setTodos] = useState(["Learn React"]);
+
+  const addTodo = () => {
+    setTodos([...todos, "Build project"]); // use spread to avoid mutation
+  };
 
   return (
-   <div>
-    
-   </div>
-  
-  )
+    <div>
+      <h1>Todos</h1>
+      <ul>
+        {todos.map((todo, index) => (
+          <li key={index}>{todo}</li>
+        ))}
+      </ul>
+      <button onClick={addTodo}>Add Todo</button>
+    </div>
+  );
 }
 
-export default App
+export default TodoList;
+
+
+
+
+
+
+
